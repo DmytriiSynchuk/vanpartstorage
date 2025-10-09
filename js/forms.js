@@ -2,7 +2,6 @@
 
 document.addEventListener('DOMContentLoaded', function() {
     initFormValidation();
-    initFormSubmission();
     initCallbackForm();
     initNewsletterForm();
     initReviewForm();

@@ -279,7 +279,7 @@ function initScrollToTop() {
     scrollToTopBtn.className = 'scroll-to-top';
     scrollToTopBtn.style.cssText = `
         position: fixed;
-        bottom: 20px;
+        bottom: 40px;
         left: 20px;
         width: 60px;
         height: 60px;
@@ -353,21 +353,17 @@ window.addEventListener('scroll', debouncedScrollHandler);
 
 // Error handling
 window.addEventListener('error', function(e) {
-    console.error('JavaScript error:', e.error);
-});
-
-// Service Worker registration (if available)
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function() {
-        navigator.serviceWorker.register('/sw.js')
-            .then(function(registration) {
-                console.log('ServiceWorker registration successful');
-            })
-            .catch(function(err) {
-                console.log('ServiceWorker registration failed');
-            });
-    });
-}
+    const message = e && e.message ? e.message : 'Unknown error';
+    const source = e && e.filename ? e.filename : 'unknown source';
+    const line = typeof e.lineno === 'number' ? e.lineno : null;
+    const col = typeof e.colno === 'number' ? e.colno : null;
+    const errObj = e && e.error ? e.error : null;
+    if (errObj) {
+        console.error('JavaScript error:', { message, source, line, col, stack: errObj.stack || null });
+    } else {
+        console.error('JavaScript error:', { message, source, line, col });
+    }
+}); 
 
 // Analytics tracking (placeholder)
 function trackEvent(category, action, label) {
